@@ -1,4 +1,16 @@
-function knightMoves (a,b) {
+function knightMoves ([a,b],[c,d]) {
+    const path = [];
+    if (getMoves([a,b]).includes([c,d])) {
+        path.unshift([a,b], [c,d]);
+    }
+    else {
+
+        const queue = getMoves([a,b]);
+
+        while (queue.length > 0) {
+            const element = queue.shift();
+        }
+    }
 
 };
 
