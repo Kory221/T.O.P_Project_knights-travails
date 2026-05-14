@@ -1,23 +1,32 @@
 function knightMoves ([a,b],[c,d]) {
-    const paths = [];
+    const path = [];
     if (getMoves([a,b]).includes([c,d])) {
         path.unshift([a,b], [c,d]);
+        return path;
     }
     else {
 
         const queue = [];
         queue.push([a,b]);
         const visited = [];
+        const parentTracking = [];
+        parentTracking.push([[a,b], null]);
 
         while (queue.length > 0) {
             const element = queue.shift();
             visited.push(element);
+            if(element[0] === c && element[1] === d ) break;
 
             const moves = getMoves(element);
             for (let i=0; i<moves.length; i++) {
-                if(!visited.includes(moves[i])) queue.push(moves[i]);
+                if(!visited.includes(moves[i])) {
+                    queue.push(moves[i]);
+                    parentTracking.push([moves[i], element]);
+                }
+                
             };
         };
+
     };
 
 };
