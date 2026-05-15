@@ -15,7 +15,16 @@ function knightMoves ([a,b],[c,d]) {
         while (queue.length > 0) {
             const element = queue.shift();
             visited.push(element);
-            if(element[0] === c && element[1] === d ) break;
+            if(element[0] === c && element[1] === d ) {
+                let current = element;
+                while(current !== null) {
+                    path.push(current);
+                    for (let i=0; i<parentTracking.length; i++) {
+                        if (parentTracking[i][0] === current) current = parentTracking[i][1];
+                    };
+                };
+                break
+            };
 
             const moves = getMoves(element);
             for (let i=0; i<moves.length; i++) {
