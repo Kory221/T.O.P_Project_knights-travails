@@ -1,45 +1,3 @@
-function knightMoves ([a,b],[c,d]) {
-    const path = [];
-    if (getMoves([a,b]).includes([c,d])) {
-        path.unshift([a,b], [c,d]);
-        return path;
-    }
-    else {
-
-        const queue = [];
-        queue.push([a,b]);
-        const visited = [];
-        const parentTracking = [];
-        parentTracking.push([[a,b], null]);
-
-        while (queue.length > 0) {
-            const element = queue.shift();
-            visited.push(element);
-            if(element[0] === c && element[1] === d ) {
-                let current = element;
-                while(current !== null) {
-                    path.push(current);
-                    for (let i=0; i<parentTracking.length; i++) {
-                        if (parentTracking[i][0] === current) current = parentTracking[i][1];
-                    };
-                };
-                break
-            };
-
-            const moves = getMoves(element);
-            for (let i=0; i<moves.length; i++) {
-                if(!visited.includes(moves[i])) {
-                    queue.push(moves[i]);
-                    parentTracking.push([moves[i], element]);
-                }
-                
-            };
-        };
-
-    };
-
-};
-
 const getMoves = ([x,y]) => {
         const moves = [];
         if (x+1 <=7 && y+2 <= 7) moves.push([x+1, y+2]);
@@ -53,3 +11,57 @@ const getMoves = ([x,y]) => {
 
         return moves;
     };
+
+function knightMoves ([a,b],[c,d]) {
+    const path = [];
+    let result;
+    if (getMoves([a,b]).some(move => move[0]===c && move[1]===d)) {
+        path.unshift([a,b], [c,d]);
+        return path;
+    }
+    else {
+
+        const queue = [];
+        queue.push([a,b]);
+        const visited = [];
+        visited.push([a,b]);
+        const parentTracking = [];
+        parentTracking.push([[a,b], null]);
+
+        while (queue.length > 0) {
+            const element = queue.shift();
+
+            if(element[0] === c && element[1] === d ) {
+                let current = element;
+                while(current !== null) {
+                    path.unshift(current);
+                    for (let i=0; i<parentTracking.length; i++) {
+                        const currentTrack = parentTracking[i];
+                        if (currentTrack[0][0] === current[0] && currentTrack[0][1] === current[1]) {
+                            current = currentTrack[1];
+                            break;
+                        };
+                    };
+                };
+                break
+            };
+
+            const moves = getMoves(element);
+            for (let i=0; i<moves.length; i++) {
+                const currentMove = moves[i];
+                if(!visited.some(move => move[0]===currentMove[0] && move[1]===currentMove[1])) {
+                    queue.push(currentMove);
+                    visited.push(currentMove);
+                    parentTracking.push([currentMove, element]);
+                }
+                
+            };
+        };
+
+    };
+
+    return  ("you made it in " + (path.length-1) + ". Your path is " + path);
+
+};
+
+console.log(knightMoves([3,3], [4,3]));
