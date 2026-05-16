@@ -60,7 +60,8 @@ function knightMoves ([a,b],[c,d]) {
 
     };
 
-    return  ("you made it in " + (path.length-1) + ". Your path is " + path);
+    return  ("you made it in " + (path.length-1) + ". Your path is:" + path.map(position => `
+        [${position}]`)); 
 
 };
 
