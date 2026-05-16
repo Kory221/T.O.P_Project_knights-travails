@@ -14,10 +14,10 @@ const getMoves = ([x,y]) => {
 
 function knightMoves ([a,b],[c,d]) {
     const path = [];
-    let result;
     if (getMoves([a,b]).some(move => move[0]===c && move[1]===d)) {
         path.unshift([a,b], [c,d]);
-        return path;
+        return ("you made it in " + (path.length-1) + " move! Your path is:" + path.map(position => `
+        [${position}]`).join("\n"));
     }
     else {
 
@@ -60,9 +60,10 @@ function knightMoves ([a,b],[c,d]) {
 
     };
 
-    return  ("you made it in " + (path.length-1) + "! Your path is:" + path.map(position => `
+    return  ("you made it in " + (path.length-1) + " moves! Your path is:" + path.map(position => `
         [${position}]`).join("\n")); 
 
 };
 
-console.log(knightMoves([3,3], [4,3]));
+console.log("knightMoves([3,3], [4,3]): ", knightMoves([3,3], [4,3]));
+console.log("knightMoves([3,3], [5,2]): ", knightMoves([3,3], [5,2]));
