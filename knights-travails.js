@@ -14,10 +14,18 @@ const getMoves = ([x,y]) => {
 
 function knightMoves ([a,b],[c,d]) {
     const path = [];
-    if (getMoves([a,b]).some(move => move[0]===c && move[1]===d)) {
+    if (a<0 || b<0 || c<0 || d<0 
+        || a>7 || b>7 || c>7 || d>7
+    ) {
+        return ("Please, choose only numbers from 0 to 7!");
+    }
+    else if (getMoves([a,b]).some(move => move[0]===c && move[1]===d)) {
         path.unshift([a,b], [c,d]);
         return ("you made it in " + (path.length-1) + " move! Your path is:" + path.map(position => `
         [${position}]`).join("\n"));
+    }
+    else if(a===c && b===d) {
+        return ("You needed 0 move, You're already at" + `[${[a,b]}]`)
     }
     else {
 
@@ -67,3 +75,5 @@ function knightMoves ([a,b],[c,d]) {
 
 console.log("knightMoves([3,3], [4,3]): ", knightMoves([3,3], [4,3]));
 console.log("knightMoves([3,3], [5,2]): ", knightMoves([3,3], [5,2]));
+console.log("knightMoves([3,3], [3,3]): ", knightMoves([3,3], [3,3]));
+console.log("knightMoves([-3,-4], [3,3]): ", knightMoves([-3,-4], [3,3]));
